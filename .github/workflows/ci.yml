@@ -25,4 +25,5 @@ jobs:
       # test      -> Surefire   (нэгжийн тестүүд)
       # verify    -> JaCoCo     (шугамын хамралт >= 80%)
       - name: Build, style check, test, coverage
-        run: mvn -B verify
+        run: mvn -B -f lab15-review-ci/pom.xml verify
+
