@@ -83,6 +83,18 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(1, 2), 0.0);
+    }
+
+    @Test
+    @DisplayName("percentOf: тэг хуваарьт тэг буцаах")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(5, 0), 0.0);
+    }
+
+    @Test
     @DisplayName("divide: тэг хуваарьт алдаа шидэх")
     void divideByZeroThrows() {
         IllegalArgumentException exception = assertThrows(
