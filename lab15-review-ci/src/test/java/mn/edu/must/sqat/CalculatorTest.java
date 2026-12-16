@@ -53,6 +53,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: int overflow нь Java-ийн wraparound дүрмээр")
+    void multiplyOverflowWrapsAccordingToIntSemantics() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
     @DisplayName("divide: энгийн хуваалт")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
@@ -68,6 +74,12 @@ class CalculatorTest {
     @DisplayName("divide: хоёр сөрөг тоо")
     void divideTwoNegativeNumbers() {
         assertEquals(4, calc.divide(-20, -5));
+    }
+
+    @Test
+    @DisplayName("divide: int overflow үед хамгийн бага утгыг буцаах")
+    void divideMinimumIntegerByNegativeOne() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 
     @Test
